@@ -1,0 +1,11 @@
+{
+  "name": "PhotoDrive",
+  "short_name": "PhotoDrive",
+  "description": "Capturá fotos y compartilas en el álbum del evento.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e100d",
+  "theme_color": "#11130f",
+  "lang": "es-AR"
+}
