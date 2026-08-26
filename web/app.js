@@ -33,6 +33,7 @@ const state = {
   stream: null,
   facingMode: "environment",
   queue: [],
+  cameraStarting: false,
   uploading: false,
   activeUpload: null,
   toastTimer: null
@@ -80,6 +81,8 @@ async function startCamera({ userInitiated = false } = {}) {
     return;
   }
 
+  if (state.cameraStarting) return;
+  state.cameraStarting = true;
   stopCamera();
   elements.startCamera.disabled = true;
   elements.cameraMessage.textContent = "Abriendo cámara…";
@@ -110,6 +113,7 @@ async function startCamera({ userInitiated = false } = {}) {
     elements.startCamera.textContent = userInitiated ? "Intentar de nuevo" : "Abrir cámara";
   } finally {
     elements.startCamera.disabled = false;
+    state.cameraStarting = false;
   }
 }
 
@@ -356,7 +360,7 @@ window.addEventListener("beforeunload", (event) => {
 });
 window.addEventListener("pagehide", stopCamera);
 window.addEventListener("pageshow", () => {
-  if (!state.stream) startCamera();
+  if (!state.stream && !state.cameraStarting) startCamera();
 });
 
 if ("serviceWorker" in navigator) {

@@ -15,7 +15,7 @@ QR -> GitHub Pages (camera UI)
 
 ## Browser application
 
-The browser requests the rear camera on load. Mobile browsers may require a user gesture or an explicit permission decision, so the same surface always offers an `Abrir cámara` fallback. A gallery picker remains available for devices without `getUserMedia` support.
+The browser requests the rear camera on load. Camera startup is single-flight so the initial bootstrap and the browser's `pageshow` lifecycle cannot produce overlapping permission requests. Mobile browsers may still require a user gesture or an explicit permission decision, so the same surface always offers an `Abrir cámara` fallback. A gallery picker remains available for devices without `getUserMedia` support.
 
 Each accepted image is converted to JPEG and constrained to `maxEdge` before upload. This reduces transfer time, Apps Script request size, and peak memory usage. The queue is deliberately sequential: phones often have limited memory, and a single hidden iframe can only provide an unambiguous acknowledgement for one request at a time.
 
